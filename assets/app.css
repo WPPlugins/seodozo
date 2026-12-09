@@ -1,0 +1,3765 @@
+/* Seodozo admin screen. Everything is scoped under .seodozo. */
+
+@font-face {
+	font-family: "Seodozo Inter";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url(fonts/inter-latin-ext.woff2) format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Seodozo Inter";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url(fonts/inter-latin.woff2) format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Seodozo Jakarta";
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url(fonts/plus-jakarta-sans-latin-ext.woff2) format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Seodozo Jakarta";
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url(fonts/plus-jakarta-sans-latin.woff2) format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.seodozo {
+	--sd-navy: #0b1f4b;
+	--sd-blue: #1d4ed8;
+	--sd-orange: #c2410c;
+	--sd-green: #15803d;
+	--sd-red: #b91c1c;
+	--sd-amber: #fbbf24;
+	--sd-ink: #0b1220;
+	--sd-line: #b9c4d8;
+	--sd-blue-wash: #eaf0ff;
+	--sd-orange-wash: #fff1e6;
+	--sd-green-wash: #e7f7ec;
+	--sd-red-wash: #fdecec;
+	--sd-head: "Seodozo Jakarta", "Segoe UI", system-ui, sans-serif;
+	--sd-body: "Seodozo Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+	max-width: 1120px;
+	margin: 18px 20px 60px 0;
+	color: var(--sd-ink);
+	font-family: var(--sd-body);
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.seodozo *,
+.seodozo *::before,
+.seodozo *::after {
+	box-sizing: border-box;
+}
+
+.seodozo h2,
+.seodozo h3 {
+	margin: 0 0 8px;
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+}
+
+.seodozo h2 {
+	font-size: 26px;
+}
+
+.seodozo h3 {
+	font-size: 19px;
+}
+
+.seodozo p {
+	margin: 0 0 14px;
+	max-width: 68ch;
+	color: var(--sd-ink);
+	font-size: 15px;
+}
+
+.seodozo-loading {
+	padding: 40px 0;
+	font-size: 16px;
+}
+
+/* ---------- header ---------- */
+
+.seodozo .sd-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	margin-bottom: 12px;
+}
+
+.seodozo .sd-head__brand {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 14px;
+}
+
+.seodozo .sd-logo {
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+
+.seodozo .sd-head__with {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.seodozo .sd-head__side {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.seodozo .sd-promise {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 7px 13px;
+	border: 2px solid var(--sd-green);
+	border-radius: 999px;
+	background: var(--sd-green-wash);
+	color: #0d5a2a;
+	font-size: 13.5px;
+	font-weight: 700;
+}
+
+/* ---------- buttons: flat, coloured outline, filled when solid ---------- */
+
+.seodozo .sd-btn {
+	--c: var(--sd-blue);
+	--w: var(--sd-blue-wash);
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 9px 18px;
+	border: 2px solid var(--c);
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	color: var(--c);
+	font-family: var(--sd-body);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: left;
+	text-shadow: none;
+	cursor: pointer;
+}
+
+.seodozo a.sd-btn,
+.seodozo a.sd-btn:hover,
+.seodozo a.sd-btn:focus {
+	color: var(--c);
+	text-decoration: none;
+}
+
+.seodozo .sd-btn .sd-icon {
+	flex: 0 0 auto;
+}
+
+.seodozo .sd-btn:hover {
+	background: var(--w);
+}
+
+.seodozo .sd-btn.is-solid {
+	background: var(--c);
+	color: #fff;
+}
+
+.seodozo .sd-btn.is-solid:hover {
+	filter: brightness(1.12);
+}
+
+.seodozo .sd-btn.is-small {
+	min-height: 36px;
+	padding: 6px 13px;
+	font-size: 14px;
+}
+
+.seodozo .sd-btn--orange {
+	--c: var(--sd-orange);
+	--w: var(--sd-orange-wash);
+}
+
+.seodozo .sd-btn--green {
+	--c: var(--sd-green);
+	--w: var(--sd-green-wash);
+}
+
+.seodozo .sd-btn--red {
+	--c: var(--sd-red);
+	--w: var(--sd-red-wash);
+}
+
+.seodozo .sd-btn--navy {
+	--c: var(--sd-navy);
+	--w: var(--sd-blue-wash);
+}
+
+.seodozo .sd-btn--amber {
+	--c: var(--sd-amber);
+}
+
+.seodozo .sd-btn--amber.is-solid {
+	color: var(--sd-navy);
+}
+
+.seodozo .sd-btn--white {
+	--c: #fff;
+	background: transparent;
+	color: #fff;
+}
+
+.seodozo .sd-btn--white:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.seodozo .sd-btn:disabled {
+	border-style: dashed;
+	cursor: not-allowed;
+}
+
+.seodozo .sd-btn.is-solid:disabled {
+	border-style: solid;
+	background: #5b6780;
+	border-color: #5b6780;
+	color: #fff;
+	filter: none;
+}
+
+.seodozo .sd-btn:focus-visible,
+.seodozo .sd-step:focus-visible,
+.seodozo .sd-voice:focus-visible,
+.seodozo .sd-choice__opt:focus-visible,
+.seodozo .sd-input:focus-visible {
+	outline: 3px solid var(--sd-amber);
+	outline-offset: 2px;
+}
+
+.seodozo .sd-icon {
+	flex: none;
+}
+
+/* ---------- steps ---------- */
+
+.seodozo .sd-steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.seodozo .sd-step {
+	--c: var(--sd-blue);
+	--w: var(--sd-blue-wash);
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	min-height: 52px;
+	padding: 8px 12px;
+	border: 2px solid var(--c);
+	border-radius: 12px;
+	background: #fff;
+	color: var(--c);
+	font-family: var(--sd-body);
+	font-size: 15px;
+	font-weight: 700;
+	text-align: left;
+	cursor: pointer;
+}
+
+/* Each step carries its number, so the order to go in is plain. */
+.seodozo .sd-step__num {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--c);
+	color: #fff;
+	font-family: var(--sd-head, var(--sd-body));
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.seodozo .sd-step.is-on .sd-step__num {
+	background: #fff;
+	color: var(--c);
+}
+
+.seodozo .sd-step__words {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+	line-height: 1.2;
+}
+
+.seodozo .sd-step__words small {
+	white-space: nowrap;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.seodozo .sd-step--orange {
+	--c: var(--sd-orange);
+	--w: var(--sd-orange-wash);
+}
+
+.seodozo .sd-step--green {
+	--c: var(--sd-green);
+	--w: var(--sd-green-wash);
+}
+
+.seodozo .sd-step--navy {
+	--c: var(--sd-navy);
+}
+
+.seodozo .sd-step--purple {
+	--c: #6d28d9;
+	--w: #f1eaff;
+}
+
+.seodozo .sd-step--teal {
+	--c: #0f766e;
+	--w: #e3f6f3;
+}
+
+.seodozo .sd-step__todo {
+	margin-left: auto;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--sd-orange);
+	color: #fff;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.seodozo .sd-step.is-on .sd-step__todo {
+	background: #fff;
+	color: var(--sd-orange);
+}
+
+.seodozo .sd-step:hover {
+	background: var(--w);
+}
+
+.seodozo .sd-step.is-on {
+	background: var(--c);
+	color: #fff;
+}
+
+.seodozo .sd-step.is-locked {
+	border-style: dashed;
+}
+
+.seodozo .sd-step.is-locked:hover {
+	background: #fff;
+}
+
+.seodozo .sd-step__done {
+	margin-left: auto;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--sd-green);
+	color: #fff;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+}
+
+.seodozo .sd-step.is-on .sd-step__done {
+	background: #fff;
+	color: var(--c);
+}
+
+/* ---------- notices ---------- */
+
+.seodozo .sd-note {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+	padding: 12px 16px;
+	border: 2px solid var(--sd-red);
+	border-radius: 12px;
+	background: var(--sd-red-wash);
+	color: #7a1010;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.seodozo .sd-note--green {
+	border-color: var(--sd-green);
+	background: var(--sd-green-wash);
+	color: #0d5a2a;
+}
+
+.seodozo .sd-note--orange {
+	border-color: var(--sd-orange);
+	background: var(--sd-orange-wash);
+	color: #7c2a08;
+}
+
+.seodozo .sd-note--blue {
+	border-color: var(--sd-navy);
+	background: var(--sd-blue-wash);
+	color: var(--sd-navy);
+}
+
+.seodozo .sd-note__x {
+	display: inline-flex;
+	padding: 4px;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+/* ---------- hero ---------- */
+
+.seodozo .sd-hero {
+	display: grid;
+	grid-template-columns: 1fr 300px;
+	align-items: center;
+	gap: 28px;
+	margin-bottom: 12px;
+	padding: 24px 28px;
+	border-radius: 18px;
+	background: var(--sd-navy);
+}
+
+.seodozo .sd-hero h2 {
+	margin-bottom: 10px;
+	color: #fff;
+	font-size: 28px;
+}
+
+.seodozo .sd-hero p {
+	margin-bottom: 16px;
+	color: #fff;
+	font-size: 16px;
+}
+
+.seodozo .sd-hero .sd-hero__wait {
+	margin: 12px 0 0;
+	color: var(--sd-amber);
+	font-weight: 600;
+}
+
+/* ---------- the rev counter ---------- */
+
+.seodozo .sd-gauge {
+	text-align: center;
+}
+
+.seodozo .sd-gauge__dial {
+	display: block;
+	width: 100%;
+	max-width: 300px;
+	margin: 0 auto;
+}
+
+.seodozo .sd-gauge__face {
+	fill: #071535;
+	stroke: #2f4a8f;
+	stroke-width: 2;
+}
+
+.seodozo .sd-gauge__track {
+	fill: none;
+	stroke: #5f7fd0;
+	stroke-width: 7;
+}
+
+.seodozo .sd-gauge__red {
+	fill: none;
+	stroke: #ef4444;
+	stroke-width: 7;
+}
+
+.seodozo .sd-gauge__green {
+	fill: none;
+	stroke: #22c55e;
+	stroke-width: 7;
+}
+
+.seodozo .sd-gauge__tick {
+	stroke: #fff;
+	stroke-width: 1.5;
+}
+
+.seodozo .sd-gauge__tick.is-big {
+	stroke-width: 3;
+}
+
+.seodozo .sd-gauge__num {
+	fill: #fff;
+	font-family: var(--sd-head);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.seodozo .sd-gauge__needle {
+	fill: var(--sd-amber);
+	transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.seodozo .sd-gauge__hub {
+	fill: #fff;
+}
+
+.seodozo .sd-gauge__pin {
+	fill: var(--sd-navy);
+}
+
+.seodozo .sd-gauge__read {
+	margin-top: 10px;
+	color: #fff;
+}
+
+.seodozo .sd-gauge__read strong {
+	display: block;
+	color: var(--sd-amber);
+	font-family: var(--sd-head);
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.seodozo .sd-gauge__read span {
+	display: block;
+	margin-top: 4px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.seodozo .sd-gauge__needle {
+		transition: none;
+	}
+}
+
+/* ---------- cards ---------- */
+
+.seodozo .sd-card {
+	margin-bottom: 12px;
+	padding: 20px 22px;
+	border: 2px solid var(--sd-line);
+	border-radius: 16px;
+	background: #fff;
+}
+
+.seodozo .sd-card--green {
+	border-color: var(--sd-green);
+	background: var(--sd-green-wash);
+}
+
+.seodozo .sd-card--row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	padding: 12px 22px;
+}
+
+.seodozo .sd-card--row p {
+	margin: 0;
+}
+
+.seodozo .sd-card--orange {
+	border-color: var(--sd-orange);
+	background: var(--sd-orange-wash);
+}
+
+.seodozo .sd-card--row > p {
+	flex: 1 1 320px;
+}
+
+.seodozo .sd-card--row .sd-rows {
+	flex: 1 1 100%;
+}
+
+.seodozo .sd-actions--tight {
+	margin-top: 0;
+}
+
+.seodozo .sd-rows {
+	margin-top: 16px;
+	border: 2px solid var(--sd-line);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.seodozo .sd-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 18px;
+	padding: 12px 16px;
+	border-top: 2px solid var(--sd-line);
+}
+
+.seodozo .sd-row:first-child {
+	border-top: 0;
+}
+
+.seodozo .sd-row__what {
+	display: flex;
+	flex: 1 1 300px;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	min-width: 0;
+}
+
+.seodozo .sd-row__what b {
+	color: var(--sd-navy);
+	font-size: 15.5px;
+}
+
+.seodozo .sd-row__what i {
+	flex: 1 1 100%;
+	overflow: hidden;
+	color: #36415a;
+	font-size: 13px;
+	font-style: normal;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.seodozo .sd-row__acts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.seodozo .sd-row__acts .sd-link {
+	margin-left: 0;
+}
+
+.seodozo .sd-tag.sd-tag--navy {
+	background: var(--sd-navy);
+}
+
+.seodozo .sd-note--block {
+	align-items: center;
+	margin: 6px 0 4px;
+	font-weight: 500;
+}
+
+.seodozo .sd-hero .sd-hero__small {
+	margin: 18px 0 0;
+	font-size: 14px;
+}
+
+.seodozo .sd-card--red {
+	border-color: var(--sd-red);
+	background: var(--sd-red-wash);
+}
+
+.seodozo .sd-quiet {
+	margin: 12px 0 0;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.seodozo .sd-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 14px;
+	margin-top: 14px;
+}
+
+.seodozo .sd-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.seodozo .sd-foot {
+	margin: 18px 0 0;
+	max-width: none;
+	text-align: center;
+}
+
+/* ---------- a page as a search result ---------- */
+
+.seodozo .sd-result {
+	position: relative;
+	display: block;
+	min-width: 0;
+	padding: 16px 18px;
+	border: 2px solid var(--sd-line);
+	border-radius: 12px;
+	background: #fff;
+	text-align: left;
+}
+
+.seodozo .sd-result--today {
+	border-color: #e9a877;
+	background: #fffaf5;
+}
+
+.seodozo .sd-result--new {
+	border-color: var(--sd-green);
+	background: #f6fdf8;
+}
+
+.seodozo .sd-result__site {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+	min-width: 0;
+}
+
+.seodozo .sd-result__site > span:last-child {
+	min-width: 0;
+}
+
+.seodozo .sd-result__dot {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--sd-navy);
+	color: #fff;
+	font-family: var(--sd-head);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.seodozo .sd-result__site b,
+.seodozo .sd-result__site i {
+	display: block;
+	overflow: hidden;
+	color: var(--sd-ink);
+	font-size: 13px;
+	font-style: normal;
+	line-height: 1.3;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.seodozo .sd-result__site i {
+	color: #36415a;
+	font-size: 12.5px;
+}
+
+.seodozo .sd-result__title {
+	margin-bottom: 4px;
+	color: #1a3fc4;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.seodozo .sd-result__desc {
+	color: #1f2937;
+	font-size: 14.5px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.seodozo .sd-tag {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--sd-orange);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.seodozo .sd-tag--green {
+	background: var(--sd-green);
+}
+
+.seodozo .sd-tag--red {
+	background: var(--sd-red);
+}
+
+.seodozo .sd-result > .sd-tag {
+	margin-bottom: 10px;
+}
+
+/* ---------- forms ---------- */
+
+.seodozo .sd-field {
+	margin-top: 16px;
+}
+
+.seodozo .sd-field label,
+.seodozo .sd-label {
+	display: block;
+	margin: 16px 0 6px;
+	color: var(--sd-navy);
+	font-size: 14.5px;
+	font-weight: 700;
+}
+
+.seodozo .sd-field label {
+	margin-top: 0;
+}
+
+.seodozo .sd-input {
+	display: block;
+	width: 100%;
+	max-width: none;
+	min-height: 46px;
+	margin: 0;
+	padding: 10px 14px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	color: var(--sd-ink);
+	font-family: var(--sd-body);
+	font-size: 15.5px;
+	line-height: 1.5;
+}
+
+.seodozo .sd-input:focus {
+	border-color: var(--sd-blue);
+	box-shadow: none;
+}
+
+.seodozo .sd-input::placeholder {
+	color: #4a556d;
+}
+
+.seodozo .sd-len {
+	margin-top: 6px;
+	min-height: 24px;
+}
+
+.seodozo .sd-choice {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+}
+
+.seodozo .sd-choice__opt {
+	padding: 14px 16px;
+	border: 2px solid var(--sd-line);
+	border-radius: 12px;
+	background: #fff;
+	color: var(--sd-ink);
+	font-family: var(--sd-body);
+	text-align: left;
+	cursor: pointer;
+}
+
+.seodozo .sd-choice__opt b {
+	display: block;
+	color: var(--sd-navy);
+	font-size: 16px;
+}
+
+.seodozo .sd-choice__opt span {
+	font-size: 14px;
+}
+
+.seodozo .sd-choice__opt.is-on {
+	border-width: 3px;
+	border-color: var(--sd-blue);
+	background: var(--sd-blue-wash);
+}
+
+.seodozo .sd-stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.seodozo .sd-stat {
+	padding: 14px 16px;
+	border: 2px solid var(--sd-line);
+	border-radius: 12px;
+}
+
+.seodozo .sd-stat strong {
+	display: block;
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 24px;
+	line-height: 1.2;
+}
+
+.seodozo .sd-stat span {
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+/* ---------- waiting ---------- */
+
+.seodozo .sd-wait {
+	padding: 48px 26px;
+	text-align: center;
+}
+
+.seodozo .sd-wait p {
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.seodozo .sd-spin {
+	width: 44px;
+	height: 44px;
+	margin: 0 auto 18px;
+	border: 5px solid var(--sd-blue-wash);
+	border-top-color: var(--sd-blue);
+	border-radius: 50%;
+	animation: seodozo-spin 0.9s linear infinite;
+}
+
+@keyframes seodozo-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ---------- voice ---------- */
+
+.seodozo .sd-voices {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 14px;
+	margin-top: 6px;
+}
+
+.seodozo .sd-voice {
+	--c: var(--sd-blue);
+	--w: var(--sd-blue-wash);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+	padding: 14px;
+	border: 2px solid var(--c);
+	border-radius: 14px;
+	background: #fff;
+	color: var(--sd-ink);
+	font-family: var(--sd-body);
+	text-align: left;
+	cursor: pointer;
+}
+
+.seodozo .sd-voice--orange {
+	--c: var(--sd-orange);
+	--w: var(--sd-orange-wash);
+}
+
+.seodozo .sd-voice--green {
+	--c: var(--sd-green);
+	--w: var(--sd-green-wash);
+}
+
+.seodozo .sd-voice:hover,
+.seodozo .sd-voice.is-on {
+	background: var(--w);
+}
+
+.seodozo .sd-voice.is-on {
+	border-width: 4px;
+	padding: 12px;
+}
+
+.seodozo .sd-voice.is-static {
+	max-width: 560px;
+	cursor: default;
+}
+
+.seodozo .sd-voice__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.seodozo .sd-voice__top b {
+	color: var(--c);
+	font-family: var(--sd-head);
+	font-size: 18px;
+}
+
+.seodozo .sd-voice__top em {
+	padding: 3px 10px;
+	border: 2px solid var(--c);
+	border-radius: 999px;
+	color: var(--c);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.seodozo .sd-voice.is-on .sd-voice__top em {
+	background: var(--c);
+	color: #fff;
+}
+
+.seodozo .sd-voice .sd-result {
+	flex: 1;
+	border-color: var(--sd-line);
+}
+
+/* ---------- review ---------- */
+
+.seodozo .sd-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 28px;
+	margin-bottom: 16px;
+	padding: 22px 26px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 16px;
+	background: var(--sd-blue-wash);
+}
+
+.seodozo .sd-bar > div:first-child {
+	flex: 1 1 420px;
+}
+
+.seodozo .sd-bar p {
+	margin: 0;
+}
+
+.seodozo .sd-bar__go {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+/* The check screen: the button row, then one plain line under it. */
+.seodozo .sd-bar__go--stack {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: flex-start;
+}
+
+.seodozo .sd-bar__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+/* Under the go-live button: what one press does. */
+.seodozo .sd-bar .sd-bar__say {
+	max-width: 320px;
+	margin: 0;
+	color: var(--sd-navy);
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+/* The go-live button, marked out when a press somewhere else leads to it. Flat: an outline, no shadow. */
+.seodozo .sd-btn.is-point {
+	outline: 4px solid var(--sd-amber);
+	outline-offset: 3px;
+	animation: sd-point 0.8s ease-in-out 3;
+}
+
+@keyframes sd-point {
+	50% {
+		outline-offset: 8px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.seodozo .sd-btn.is-point {
+		animation: none;
+	}
+}
+
+.seodozo .sd-item {
+	margin-bottom: 14px;
+	padding: 18px 20px;
+	border: 2px solid var(--sd-line);
+	border-radius: 16px;
+	background: #fff;
+}
+
+.seodozo .sd-item.is-out {
+	border-color: var(--sd-orange);
+	border-style: dashed;
+}
+
+.seodozo .sd-item.is-failed {
+	border-color: var(--sd-red);
+}
+
+.seodozo .sd-item__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.seodozo .sd-item__head b {
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 18px;
+}
+
+.seodozo .sd-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin-left: auto;
+	color: var(--sd-blue);
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.seodozo .sd-link:hover {
+	text-decoration: underline;
+}
+
+.seodozo .sd-link .sd-icon {
+	width: 15px;
+	height: 15px;
+}
+
+.seodozo .sd-item__pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+}
+
+.seodozo .sd-item__edit {
+	padding: 4px 18px 16px;
+	border: 2px solid var(--sd-blue);
+	border-radius: 12px;
+	background: var(--sd-blue-wash);
+}
+
+/* ---------- what has been written ---------- */
+
+.seodozo .sd-run {
+	padding: 14px 0;
+	border-top: 2px solid var(--sd-line);
+}
+
+.seodozo .sd-run:first-child {
+	border-top: 0;
+}
+
+.seodozo .sd-run__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.seodozo .sd-run__row b {
+	color: var(--sd-navy);
+	font-size: 16px;
+}
+
+.seodozo .sd-run__grow {
+	flex: 1;
+}
+
+.seodozo .sd-run__cost {
+	margin: 8px 0 0;
+	font-size: 13.5px;
+	font-weight: 500;
+}
+
+.seodozo .sd-run__items {
+	margin-top: 12px;
+	border: 2px solid var(--sd-line);
+	border-radius: 12px;
+}
+
+.seodozo .sd-run__item {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: 14px;
+	padding: 10px 14px;
+	border-top: 1px solid var(--sd-line);
+	font-size: 14px;
+}
+
+.seodozo .sd-run__item:first-child {
+	border-top: 0;
+}
+
+.seodozo .sd-run__item a {
+	color: var(--sd-blue);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 960px) {
+	.seodozo .sd-hero {
+		grid-template-columns: 1fr;
+	}
+
+	.seodozo .sd-voices,
+	.seodozo .sd-stats {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.seodozo .sd-voices {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 700px) {
+	.seodozo {
+		margin-right: 10px;
+	}
+
+	.seodozo .sd-grid,
+	.seodozo .sd-item__pair,
+	.seodozo .sd-choice,
+	.seodozo .sd-steps,
+	.seodozo .sd-run__item {
+		grid-template-columns: 1fr;
+	}
+
+	.seodozo .sd-hero {
+		padding: 22px 20px;
+	}
+
+	.seodozo .sd-hero h2 {
+		font-size: 25px;
+	}
+
+	.seodozo .sd-card {
+		padding: 18px;
+	}
+}
+
+.seodozo .sd-hero__edit {
+	margin-top: 14px;
+}
+
+.seodozo .sd-tag.sd-tag--blue {
+	background: var(--sd-blue);
+}
+
+.seodozo .sd-item > .sd-result,
+.seodozo .sd-item > .sd-item__edit {
+	max-width: 760px;
+}
+
+.seodozo .sd-loading {
+	padding: 24px 4px;
+	font-weight: 600;
+}
+
+.seodozo textarea.sd-input--grow {
+	min-height: 0;
+	overflow: hidden;
+	resize: none;
+}
+
+/* ---------- housekeeping ---------- */
+
+.seodozo .sd-house__sum {
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.seodozo .sd-checks {
+	display: grid;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.seodozo .sd-check {
+	padding: 12px 16px;
+	border: 2px solid var(--sd-line);
+	border-left-width: 8px;
+	border-radius: 12px;
+	background: #fff;
+}
+
+/* A row that is in order stays calm: white, with a navy edge. The only green is its small badge, so the rows that need the owner, and every button, carry the colour. */
+.seodozo .sd-check--green {
+	border-color: var(--sd-line);
+	border-left-color: var(--sd-navy);
+}
+
+.seodozo .sd-check--red {
+	border-color: var(--sd-red);
+	background: var(--sd-red-wash);
+}
+
+.seodozo .sd-check--orange {
+	border-color: var(--sd-orange);
+	background: var(--sd-orange-wash);
+}
+
+.seodozo .sd-check--blue {
+	border-color: var(--sd-blue);
+	background: var(--sd-blue-wash);
+}
+
+.seodozo .sd-check__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+	margin-bottom: 6px;
+}
+
+.seodozo .sd-check__head b {
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 17px;
+}
+
+.seodozo .sd-check p {
+	margin-bottom: 8px;
+	max-width: 80ch;
+}
+
+.seodozo .sd-how {
+	margin: 0 0 8px 22px;
+	padding: 0;
+	max-width: 78ch;
+	font-size: 15px;
+}
+
+.seodozo .sd-how li {
+	margin-bottom: 4px;
+}
+
+.seodozo .sd-copy {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 12px;
+	max-width: 640px;
+}
+
+.seodozo .sd-copy .sd-input {
+	flex: 1 1 280px;
+	width: auto;
+	min-height: 36px;
+	padding: 6px 12px;
+	font-size: 14.5px;
+}
+
+.seodozo .sd-link--inline {
+	margin-left: 0;
+}
+
+.seodozo .sd-group {
+	margin-top: 18px;
+}
+
+.seodozo .sd-group__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 8px;
+	margin-bottom: 4px;
+	border-bottom: 3px solid var(--sd-navy);
+}
+
+.seodozo .sd-group__head h4 {
+	margin: 0;
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.seodozo .sd-group__head p {
+	margin: 2px 0 0;
+	font-size: 15px;
+}
+
+.seodozo .sd-check {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.seodozo .sd-check__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.seodozo .sd-check__pic {
+	flex: 0 0 auto;
+	width: 72px;
+	height: 72px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 14px;
+	background: #fff;
+	object-fit: cover;
+}
+
+.seodozo .sd-check__pic.is-wide {
+	width: 150px;
+	height: 79px;
+	border-radius: 10px;
+}
+
+.seodozo .sd-check__err {
+	padding: 10px 14px;
+	border: 2px solid var(--sd-red);
+	border-radius: 10px;
+	background: #fff;
+	color: var(--sd-red);
+	font-weight: 700;
+}
+
+.seodozo .sd-inline {
+	margin-bottom: 12px;
+	max-width: 760px;
+}
+
+.seodozo .sd-inline label {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--sd-navy);
+	font-weight: 700;
+	font-size: 14.5px;
+}
+
+.seodozo .sd-inline__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.seodozo .sd-inline__row .sd-input {
+	flex: 1 1 300px;
+	width: auto;
+	min-height: 38px;
+	padding: 6px 12px;
+}
+
+.seodozo .sd-inline__hint {
+	margin: 6px 0 0;
+	font-size: 14px;
+}
+
+.seodozo .sd-lines {
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	max-width: 640px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 10px;
+	background: #fff;
+	list-style: none;
+	font-weight: 600;
+}
+
+.seodozo .sd-lines li {
+	margin: 0 0 2px;
+}
+
+.seodozo .sd-local {
+	margin: 0;
+}
+
+.seodozo .sd-cardgrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 18px;
+	align-items: start;
+}
+
+.seodozo .sd-cardform {
+	margin: 0;
+}
+
+.seodozo .sd-part {
+	padding: 0 0 22px;
+	margin: 0 0 22px;
+	border-bottom: 2px solid var(--sd-line);
+}
+
+.seodozo .sd-part__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.seodozo .sd-part__head h3 {
+	margin: 0;
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 20px;
+}
+
+.seodozo .sd-part__head p {
+	margin: 2px 0 0;
+	font-size: 15px;
+}
+
+.seodozo .sd-part__icon {
+	display: flex;
+	flex: 0 0 40px;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--sd-navy);
+	color: #fff;
+}
+
+.seodozo .sd-part:nth-of-type(2) .sd-part__icon {
+	background: var(--sd-orange);
+}
+
+.seodozo .sd-part:nth-of-type(3) .sd-part__icon {
+	background: var(--sd-green);
+}
+
+.seodozo .sd-part:nth-of-type(4) .sd-part__icon {
+	background: var(--sd-blue);
+}
+
+.seodozo .sd-part:nth-of-type(5) .sd-part__icon {
+	background: var(--sd-orange);
+}
+
+.seodozo .sd-part:nth-of-type(6) .sd-part__icon {
+	background: var(--sd-green);
+}
+
+.seodozo .sd-field__count,
+.seodozo .sd-field__help {
+	display: block;
+	margin-top: 4px;
+	font-size: 14px;
+}
+
+.seodozo .sd-logo-pick {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+}
+
+.seodozo .sd-logo-pick__img {
+	width: 96px;
+	height: 96px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 16px;
+	background: #fff;
+	object-fit: contain;
+}
+
+.seodozo .sd-logo-pick__img--none {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-style: dashed;
+	color: var(--sd-navy);
+	font-size: 13px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.seodozo .sd-links {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.seodozo .sd-links__row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.seodozo .sd-links__row .sd-input {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+}
+
+.seodozo .sd-links__net {
+	flex: 0 0 92px;
+	text-align: center;
+}
+
+.seodozo .sd-cardform__save {
+	margin-top: 0;
+}
+
+.seodozo .sd-cardside {
+	position: sticky;
+	top: 46px;
+}
+
+.seodozo .sd-parts {
+	margin-bottom: 16px;
+	padding: 16px 18px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 16px;
+	background: #fff;
+}
+
+.seodozo .sd-parts b {
+	display: block;
+	margin-bottom: 10px;
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 18px;
+}
+
+.seodozo .sd-parts__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.seodozo .sd-parts__list .sd-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 12.5px;
+}
+
+.seodozo .sd-parts__list .sd-icon {
+	width: 13px;
+	height: 13px;
+}
+
+.seodozo .sd-cardside__title {
+	margin: 0 0 8px;
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 18px;
+}
+
+.seodozo .sd-cardside__note {
+	margin: 8px 0 0;
+	font-size: 14px;
+}
+
+.seodozo .sd-look {
+	padding: 18px;
+	border: 2px solid var(--sd-line);
+	border-radius: 16px;
+	background: #fff;
+	color: #1f1f1f;
+	font-family: arial, sans-serif;
+}
+
+.seodozo .sd-look__top {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.seodozo .sd-look__logo {
+	flex: 0 0 56px;
+	width: 56px;
+	height: 56px;
+	border: 1px solid #dadce0;
+	border-radius: 12px;
+	background: #fff;
+	object-fit: contain;
+}
+
+.seodozo .sd-look__logo--none {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	background: var(--sd-navy);
+	color: #fff;
+	font-family: var(--sd-head);
+	font-size: 26px;
+	font-weight: 700;
+}
+
+.seodozo .sd-look__name {
+	display: block;
+	font-size: 21px;
+	font-weight: 400;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+
+.seodozo .sd-look__kind {
+	display: block;
+	margin-top: 2px;
+	color: #4d5156;
+	font-size: 14px;
+}
+
+.seodozo .sd-look__desc {
+	margin: 0 0 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #dadce0;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.seodozo .sd-look__desc--none {
+	color: var(--sd-orange);
+	font-weight: 700;
+}
+
+.seodozo .sd-look__row {
+	margin: 0 0 6px;
+	font-size: 14px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.seodozo .sd-look__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #dadce0;
+}
+
+.seodozo .sd-look__link {
+	padding: 3px 10px;
+	border: 1px solid #dadce0;
+	border-radius: 999px;
+	color: #1a0dab;
+	font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+	.seodozo .sd-cardgrid {
+		grid-template-columns: 1fr;
+	}
+
+	.seodozo .sd-cardside {
+		position: static;
+		order: -1;
+	}
+}
+
+@media (max-width: 600px) {
+	.seodozo .sd-links__row {
+		flex-wrap: wrap;
+	}
+}
+
+.seodozo .sd-hours__label {
+	margin: 4px 0 8px;
+	color: var(--sd-navy);
+	font-weight: 700;
+}
+
+.seodozo .sd-hours {
+	display: grid;
+	gap: 6px;
+	max-width: 560px;
+	margin-bottom: 12px;
+}
+
+.seodozo .sd-day {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 12px;
+	border: 2px solid var(--sd-line);
+	border-radius: 10px;
+	background: #fff;
+}
+
+.seodozo .sd-day.is-open {
+	border-color: var(--sd-green);
+}
+
+.seodozo .sd-day__name {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--sd-navy);
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.seodozo .sd-day__name input {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+}
+
+.seodozo .sd-day__times {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.seodozo .sd-day__times .sd-input {
+	width: 124px;
+	min-height: 36px;
+	padding: 4px 8px;
+}
+
+@media (max-width: 700px) {
+	.seodozo .sd-check {
+		flex-direction: column-reverse;
+	}
+
+	.seodozo .sd-day {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* ---------- the business card ---------- */
+
+.seodozo .sd-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 18px;
+}
+
+.seodozo .sd-form .sd-field {
+	grid-column: 1 / -1;
+}
+
+.seodozo .sd-form .sd-field--half {
+	grid-column: auto;
+}
+
+.seodozo select.sd-input {
+	height: auto;
+	max-width: none;
+	background-color: #fff;
+}
+
+@media (max-width: 700px) {
+	.seodozo .sd-form {
+		grid-template-columns: 1fr;
+	}
+}
+
+.seodozo .sd-cardform__test {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin-top: 14px;
+}
+
+.seodozo .sd-cardform__test p {
+	flex: 1 1 320px;
+	margin: 0;
+	font-size: 14.5px;
+}
+
+/* ---------- the plan: Pro notes, the offer, the account ---------- */
+
+.seodozo .sd-step__pro {
+	margin-left: auto;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--sd-amber);
+	color: var(--sd-navy);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+}
+
+/* What Pro would do about a row, said beside the verdict. A drawn note, at full strength: nothing is faded. */
+.seodozo .sd-pronote {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin-top: 12px;
+	padding: 10px 14px;
+	border: 2px dashed var(--sd-navy);
+	border-radius: 10px;
+	background: #fff8e1;
+}
+.seodozo .sd-pronote__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--sd-navy);
+	color: #fff;
+	font-size: 12px;
+	line-height: 1.4;
+}
+.seodozo .sd-pronote__tag .sd-icon {
+	width: 14px;
+	height: 14px;
+}
+.seodozo .sd-pronote__text {
+	flex: 1 1 260px;
+	color: var(--sd-ink);
+	font-weight: 600;
+}
+.seodozo .sd-pronote--sum {
+	margin: 4px 0 18px;
+}
+
+/* An extra sold beside Seodozo (photo descriptions): a card that sells it. Flat: no shadow anywhere. */
+.seodozo .sd-extra {
+	display: flex;
+	align-items: center;
+	gap: 16px 32px;
+	margin-top: 16px;
+	padding: 26px 30px;
+	border: 2px solid var(--sd-orange);
+	border-radius: 10px;
+	background: #fffaf3 radial-gradient(circle 250px at 90% 128%, #fde6cf 0, #fde6cf 249px, rgba(253, 230, 207, 0) 250px) no-repeat;
+}
+
+.seodozo .sd-extra__words {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+/* Kept below the lines that follow in weight, so each of them can set its own spacing. */
+.seodozo .sd-extra p {
+	margin: 0;
+	max-width: none;
+}
+
+.seodozo .sd-extra .sd-extra__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	margin-bottom: 12px;
+	max-width: none;
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 25px;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.seodozo .sd-extra .sd-extra__head b {
+	font-weight: 800;
+}
+
+.seodozo .sd-extra__soon {
+	display: inline-block;
+	padding: 5px 14px;
+	border-radius: 999px;
+	background: var(--sd-navy);
+	color: #fff;
+	font-family: var(--sd-body);
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: 0;
+	line-height: 1.3;
+}
+
+.seodozo .sd-extra .sd-extra__sell {
+	color: var(--sd-navy);
+	font-size: 17.5px;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.seodozo .sd-extra .sd-extra__note {
+	margin-top: 8px;
+	color: var(--sd-ink);
+	font-size: 15.5px;
+	line-height: 1.5;
+}
+
+.seodozo .sd-extra__go {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+.seodozo .sd-extra__art {
+	flex: 0 0 auto;
+	width: 200px;
+	height: auto;
+}
+
+@media (max-width: 782px) {
+	.seodozo .sd-extra {
+		flex-wrap: wrap;
+		padding: 20px;
+	}
+
+	.seodozo .sd-extra .sd-extra__head {
+		font-size: 21px;
+	}
+
+	.seodozo .sd-extra__art {
+		width: 130px;
+		margin-left: auto;
+	}
+}
+
+.seodozo .sd-check .sd-how__title {
+	margin: 10px 0 0;
+	font-weight: 700;
+}
+
+.seodozo .sd-points {
+	display: grid;
+	gap: 12px;
+	margin: 18px 0;
+	padding: 0;
+	list-style: none;
+}
+.seodozo .sd-points li {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 2px solid var(--sd-line);
+	border-left: 6px solid var(--sd-blue);
+	border-radius: 10px;
+	background: #fff;
+	font-size: 15px;
+	line-height: 1.5;
+}
+.seodozo .sd-points li:nth-child(2) {
+	border-left-color: var(--sd-green);
+}
+.seodozo .sd-points li:nth-child(3) {
+	border-left-color: var(--sd-orange);
+}
+.seodozo .sd-points li:nth-child(4) {
+	border-left-color: var(--sd-navy);
+}
+.seodozo .sd-points .sd-icon {
+	flex: 0 0 auto;
+	margin-top: 2px;
+	color: var(--sd-navy);
+}
+.seodozo .sd-offer__trial {
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: var(--sd-navy);
+	color: #fff;
+	font-weight: 600;
+}
+
+/* How much of the month's pages are used. */
+.seodozo .sd-meter {
+	height: 18px;
+	margin: 14px 0 10px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 999px;
+	background: #fff;
+	overflow: hidden;
+}
+.seodozo .sd-meter span {
+	display: block;
+	height: 100%;
+	min-width: 6px;
+	background: var(--sd-blue);
+}
+.seodozo .sd-meter.is-full span {
+	background: var(--sd-red);
+}
+.seodozo .sd-plan__line {
+	color: var(--sd-navy);
+	font-size: 16px;
+	font-weight: 700;
+}
+.seodozo .sd-trial {
+	border-color: var(--sd-amber);
+	background: #fff8e1;
+}
+.seodozo .sd-wall h3 {
+	margin-top: 0;
+}
+
+/* A row of the page list opened for typing. */
+.seodozo .sd-row.is-open {
+	background: var(--sd-blue-wash);
+}
+.seodozo .sd-row__edit {
+	flex: 1 1 100%;
+	padding-top: 6px;
+}
+
+/* Freemius gives its links in the left menu (Account, Pricing) our slug as a class. They are not part of this screen. */
+#adminmenu .fs-submenu-item.seodozo {
+	max-width: none;
+	margin: 0;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+}
+
+/* The trial was asked for and waits on the button in the email. Said where the trial button was. */
+.seodozo .sd-wait {
+	margin: 16px 0 0;
+	padding: 16px 18px;
+	border: 2px solid var(--sd-amber);
+	border-radius: 12px;
+	background: #fff8e1;
+	color: var(--sd-ink);
+}
+
+.seodozo .sd-wait .sd-wait__head {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin: 0 0 8px;
+	color: var(--sd-navy);
+	font-size: 19px;
+}
+
+.seodozo .sd-wait .sd-wait__head svg {
+	flex: 0 0 auto;
+	width: 24px;
+	height: 24px;
+}
+
+.seodozo .sd-wait .sd-wait__text {
+	margin: 0 0 6px;
+	max-width: none;
+	text-align: left;
+	color: var(--sd-ink);
+	font-size: 15.5px;
+}
+
+.seodozo .sd-wait .sd-actions {
+	margin-top: 12px;
+}
+
+.seodozo .sd-wait--dark {
+	background: transparent;
+}
+
+.seodozo .sd-wait--dark .sd-wait__head {
+	color: var(--sd-amber);
+}
+
+.seodozo .sd-wait--dark .sd-wait__text {
+	color: #fff;
+}
+
+.seodozo .sd-hero__waiting > .sd-btn {
+	margin-top: 12px;
+}
+
+.seodozo .sd-wait .sd-wait__steps {
+	margin: 0 0 4px;
+	padding-left: 22px;
+	list-style: decimal;
+	color: var(--sd-ink);
+	font-size: 15.5px;
+	text-align: left;
+}
+
+.seodozo .sd-wait .sd-wait__steps li {
+	margin: 0 0 6px;
+	padding-left: 4px;
+}
+
+.seodozo .sd-wait--dark .sd-wait__steps {
+	color: #fff;
+}
+
+.seodozo .sd-wait .sd-wait__done {
+	margin-left: 8px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--sd-green);
+	color: #fff;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+}
+
+/* Six steps: three across in two rows, so every button is the same size and nothing wraps. */
+@media (max-width: 960px) {
+	.seodozo .sd-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	.seodozo .sd-steps {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* What to do next: under the steps on every screen, so no screen is a dead end. */
+.seodozo .sd-guide {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 16px;
+	margin-bottom: 12px;
+	padding: 10px 16px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.seodozo .sd-guide--foot {
+	margin-top: 16px;
+}
+
+.seodozo .sd-guide__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--sd-navy);
+	color: #fff;
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.seodozo .sd-guide__tag svg {
+	width: 16px;
+	height: 16px;
+}
+
+.seodozo .sd-guide .sd-guide__text {
+	flex: 1 1 380px;
+	margin: 0;
+	max-width: none;
+	color: var(--sd-ink);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.seodozo .sd-guide--here {
+	border-color: var(--sd-blue);
+	background: var(--sd-blue-wash);
+}
+
+.seodozo .sd-guide--here .sd-guide__tag {
+	background: var(--sd-blue);
+}
+
+.seodozo .sd-guide--done {
+	border-color: var(--sd-green);
+	background: var(--sd-green-wash);
+}
+
+.seodozo .sd-guide--done .sd-guide__tag {
+	background: var(--sd-green);
+}
+
+/* A Housekeeping row that was just saved says so. */
+.seodozo .sd-check__saved {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.seodozo .sd-check__saved svg {
+	width: 14px;
+	height: 14px;
+}
+
+/* The business card: what the assistant fills in, and what it could not find. */
+.seodozo .sd-found {
+	margin: 0 0 18px;
+	padding: 14px 16px;
+	border: 2px solid var(--sd-blue);
+	border-radius: 12px;
+	background: var(--sd-blue-wash);
+}
+
+.seodozo .sd-found p {
+	margin: 0;
+	max-width: none;
+	color: var(--sd-ink);
+	font-size: 15px;
+}
+
+.seodozo .sd-found .sd-parts__list {
+	margin: 10px 0;
+}
+
+.seodozo .sd-found--some {
+	border-color: var(--sd-orange);
+	background: var(--sd-orange-wash);
+}
+
+.seodozo .sd-found--all {
+	border-color: var(--sd-green);
+	background: var(--sd-green-wash);
+}
+
+.seodozo .sd-field__miss {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 9px;
+	border-radius: 999px;
+	background: var(--sd-orange);
+	color: #fff;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+	vertical-align: middle;
+}
+
+.seodozo p.sd-field__miss--line {
+	display: block;
+	margin: 0 0 10px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	font-size: 14px;
+}
+
+/* ---------- the scorecard ---------- */
+
+.seodozo .sd-score {
+	border-color: var(--sd-navy);
+}
+
+.seodozo .sd-score__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 28px;
+	margin-bottom: 14px;
+}
+
+.seodozo .sd-score__say {
+	flex: 1 1 420px;
+}
+
+.seodozo .sd-score .sd-score__tag {
+	display: inline-block;
+	margin: 0 0 8px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--sd-navy);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.seodozo .sd-score h2 {
+	margin: 0 0 6px;
+}
+
+.seodozo .sd-score p {
+	margin: 0;
+	max-width: none;
+}
+
+.seodozo .sd-score__count {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 130px;
+	padding: 8px 16px;
+	border: 3px solid var(--sd-orange);
+	border-radius: 14px;
+	background: var(--sd-orange-wash);
+	color: var(--sd-navy);
+	line-height: 1.1;
+}
+
+.seodozo .sd-score__count b {
+	font-family: var(--sd-head);
+	font-size: 44px;
+}
+
+.seodozo .sd-score__count span {
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.seodozo .sd-score--mid .sd-score__count {
+	border-color: var(--sd-amber);
+	background: #fff8e1;
+}
+
+.seodozo .sd-score--high .sd-score__count,
+.seodozo .sd-score--top .sd-score__count {
+	border-color: var(--sd-green);
+	background: var(--sd-green-wash);
+}
+
+.seodozo .sd-score--low .sd-score__count {
+	border-color: var(--sd-red);
+	background: var(--sd-red-wash);
+}
+
+.seodozo .sd-score__part {
+	margin-bottom: 12px;
+}
+
+.seodozo .sd-score__part h3 {
+	margin: 0 0 8px;
+	font-size: 16px;
+}
+
+.seodozo .sd-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 8px;
+}
+
+.seodozo .sd-tile {
+	--t: var(--sd-blue);
+	--tw: var(--sd-blue-wash);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 46px;
+	padding: 6px 10px;
+	border: 2px solid var(--t);
+	border-radius: 12px;
+	background: var(--tw);
+	color: var(--sd-ink);
+	font-family: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.seodozo .sd-tile:hover,
+.seodozo .sd-tile:focus-visible {
+	background: #fff;
+	outline: 2px solid var(--t);
+	outline-offset: 1px;
+}
+
+.seodozo .sd-tile--good {
+	--t: var(--sd-green);
+	--tw: #fff;
+}
+
+.seodozo .sd-tile--warn {
+	--t: var(--sd-orange);
+	--tw: var(--sd-orange-wash);
+}
+
+.seodozo .sd-tile--bad {
+	--t: var(--sd-red);
+	--tw: var(--sd-red-wash);
+}
+
+.seodozo .sd-tile__mark {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border: 3px solid var(--t);
+	border-radius: 50%;
+	background: #fff;
+	color: #fff;
+}
+
+.seodozo .sd-tile--good .sd-tile__mark {
+	background: var(--sd-green);
+}
+
+.seodozo .sd-tile__mark svg {
+	width: 16px;
+	height: 16px;
+	stroke-width: 3;
+}
+
+.seodozo .sd-tile__words {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.25;
+}
+
+.seodozo .sd-tile__words b {
+	font-size: 14.5px;
+}
+
+.seodozo .sd-tile__words small {
+	color: var(--t);
+	font-size: 12.5px;
+	font-weight: 700;
+}
+
+.seodozo .sd-score .sd-score__why {
+	margin: 4px 0 14px;
+	font-size: 14.5px;
+}
+
+.seodozo .sd-score__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	padding-top: 14px;
+	border-top: 2px solid var(--sd-line);
+}
+
+.seodozo .sd-score__foot > p {
+	flex: 1 1 360px;
+}
+
+/* A Housekeeping box reached from the scorecard is marked out for a moment. */
+.seodozo .sd-check.is-found {
+	outline: 4px solid var(--sd-amber);
+	outline-offset: 3px;
+}
+
+.seodozo .sd-offer .sd-offer__why {
+	margin: 0 0 14px;
+	padding: 12px 14px;
+	border: 2px solid var(--sd-navy);
+	border-radius: 10px;
+	background: var(--sd-blue-wash);
+	max-width: none;
+}
+
+/* Addresses that lead nowhere: the address, then where to send it. */
+.seodozo .sd-row--moved .sd-row__acts .sd-input {
+	min-width: 230px;
+	max-width: 320px;
+}
+
+.seodozo .sd-inline__row select.sd-input {
+	flex: 1 1 220px;
+}
+
+/* ---------- the welcome ---------- */
+
+.seodozo .sd-welcome {
+	border-color: var(--sd-amber);
+	border-width: 3px;
+	background: #fffaf0;
+}
+
+.seodozo .sd-welcome h2 {
+	margin: 0;
+	font-size: 24px;
+}
+
+.seodozo .sd-welcome p {
+	margin: 0 0 8px;
+	max-width: 82ch;
+}
+
+.seodozo .sd-welcome .sd-welcome__lead {
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.seodozo .sd-welcome__points {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 10px;
+	margin: 10px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.seodozo .sd-welcome__points li {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	margin: 0;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--sd-navy);
+	color: #fff;
+	font-weight: 700;
+}
+
+.seodozo .sd-welcome__points svg {
+	width: 17px;
+	height: 17px;
+	color: var(--sd-amber);
+}
+
+.seodozo .sd-welcome .sd-welcome__later {
+	padding: 8px 12px;
+	border: 2px solid var(--sd-line);
+	border-radius: 10px;
+	background: #fff;
+	font-size: 15px;
+}
+
+/* ---------- finding the way back ---------- */
+
+.seodozo .sd-score .sd-score__done {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border: 2px solid var(--sd-green);
+	border-radius: 10px;
+	background: var(--sd-green-wash);
+	color: #0d5a2a;
+	font-weight: 700;
+}
+
+.seodozo .sd-score__done svg {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+}
+
+.seodozo .sd-tile.is-new {
+	outline: 4px solid var(--sd-amber);
+	outline-offset: 2px;
+}
+
+/* ---------- 1.2.3: tighter ---------- */
+
+/* A box that is in order takes one line. */
+.seodozo .sd-check.is-folded {
+	align-items: center;
+	gap: 10px;
+	padding: 6px 10px 6px 14px;
+}
+
+.seodozo .sd-check.is-folded > b {
+	flex: 1 1 auto;
+	min-width: 0;
+	color: var(--sd-navy);
+	font-family: var(--sd-head);
+	font-size: 15px;
+}
+
+.seodozo .sd-check.is-folded > .sd-btn,
+.seodozo .sd-check.is-folded > .sd-tag {
+	flex: 0 0 auto;
+}
+
+.seodozo .sd-house__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 20px;
+}
+
+.seodozo .sd-house__top .sd-house__sum {
+	margin: 0;
+}
+
+@media (max-width: 700px) {
+	/* On a phone the name sits on its own line, with the badge and the button on the line above. */
+	.seodozo .sd-check.is-folded {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 6px 10px;
+	}
+
+	.seodozo .sd-check.is-folded > b {
+		order: 3;
+		flex: 1 1 100%;
+	}
+
+	.seodozo .sd-check.is-folded > .sd-btn {
+		margin-left: auto;
+	}
+}
+
+.seodozo .sd-welcome__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 6px;
+}
+
+.seodozo .sd-welcome .sd-welcome__later {
+	margin-bottom: 0;
+}
+
+.seodozo .sd-welcome .sd-actions {
+	margin-top: 12px;
+}
+
+/* ==========================================================================
+   1.3.0: the modern look.
+   Everything below restyles what is above. No screen, button or step is removed.
+   Buttons stay flat: no shadows anywhere.
+   ========================================================================== */
+
+.seodozo {
+	--sd-deep: #061233;
+	--sd-gold-ink: #a16207;
+	--sd-soft: #d5ddec;
+	--sd-cream-line: #efd9a4;
+}
+
+.seodozo h2,
+.seodozo h3 {
+	font-weight: 800;
+	letter-spacing: -0.012em;
+}
+
+.seodozo .sd-gold {
+	color: var(--sd-amber);
+}
+
+/* ---------- the deck: name and steps on one navy panel ---------- */
+
+.seodozo .sd-deck {
+	margin-bottom: 12px;
+	padding: 16px 18px 18px;
+	border-radius: 22px;
+	background:
+		radial-gradient(110% 170% at 100% 0%, #1d44a8 0%, rgba(29, 68, 168, 0) 58%),
+		linear-gradient(135deg, var(--sd-navy) 0%, var(--sd-deep) 100%);
+}
+
+.seodozo .sd-deck .sd-head {
+	margin-bottom: 14px;
+}
+
+.seodozo .sd-head__brand {
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.seodozo .sd-head__names {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+
+.seodozo .sd-logo {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 7px;
+	color: #fff;
+	font-size: 26px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1;
+}
+
+.seodozo .sd-logo__mark {
+	flex: 0 0 auto;
+	width: 46px;
+	height: 46px;
+}
+
+.seodozo .sd-logo__pro {
+	color: var(--sd-amber);
+}
+
+.seodozo .sd-deck .sd-head__with {
+	color: #d3ddf7;
+	font-size: 13.5px;
+	line-height: 1.3;
+}
+
+.seodozo .sd-deck .sd-promise {
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	background: rgba(255, 255, 255, 0.09);
+	color: #fff;
+}
+
+.seodozo .sd-deck .sd-promise .sd-icon {
+	color: #4ade80;
+}
+
+/* On navy, a navy button is drawn in white. */
+.seodozo .sd-deck .sd-head .sd-btn--navy {
+	--c: #fff;
+	border-color: rgba(255, 255, 255, 0.55);
+	background: transparent;
+	color: #fff;
+}
+
+.seodozo .sd-deck .sd-head .sd-btn--navy:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.seodozo .sd-deck .sd-head .sd-btn--navy.is-solid {
+	border-color: #fff;
+	background: #fff;
+	color: var(--sd-navy);
+}
+
+.seodozo .sd-deck .sd-steps {
+	gap: 10px;
+	margin-bottom: 0;
+}
+
+.seodozo .sd-deck .sd-step {
+	--c: #7fb0ff;
+	--d: var(--sd-blue);
+	min-height: 58px;
+	padding: 9px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #fff;
+}
+
+.seodozo .sd-deck .sd-step--orange {
+	--c: #ffa25c;
+	--d: var(--sd-orange);
+}
+
+.seodozo .sd-deck .sd-step--green {
+	--c: #5ee08f;
+	--d: var(--sd-green);
+}
+
+.seodozo .sd-deck .sd-step--navy {
+	--c: var(--sd-amber);
+	--d: var(--sd-navy);
+}
+
+.seodozo .sd-deck .sd-step--purple {
+	--c: #c9b8ff;
+	--d: #6d28d9;
+}
+
+.seodozo .sd-deck .sd-step--teal {
+	--c: #5fe3d0;
+	--d: #0f766e;
+}
+
+.seodozo .sd-deck .sd-step__num {
+	width: 36px;
+	height: 36px;
+	background: var(--c);
+	color: var(--sd-deep);
+	font-weight: 800;
+}
+
+.seodozo .sd-deck .sd-step__words small {
+	color: var(--c);
+}
+
+.seodozo .sd-deck .sd-step:hover {
+	border-color: rgba(255, 255, 255, 0.5);
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.seodozo .sd-deck .sd-step.is-on {
+	border-color: #fff;
+	background: #fff;
+	color: var(--sd-navy);
+}
+
+.seodozo .sd-deck .sd-step.is-on .sd-step__num {
+	background: var(--d);
+	color: #fff;
+}
+
+.seodozo .sd-deck .sd-step.is-on .sd-step__words small {
+	color: var(--d);
+}
+
+.seodozo .sd-deck .sd-step.is-locked {
+	border-style: dashed;
+	border-color: rgba(255, 255, 255, 0.42);
+}
+
+.seodozo .sd-deck .sd-step.is-locked:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.seodozo .sd-deck .sd-step__todo,
+.seodozo .sd-deck .sd-step.is-on .sd-step__todo {
+	background: #ea580c;
+	color: #fff;
+}
+
+.seodozo .sd-deck .sd-step__done,
+.seodozo .sd-deck .sd-step.is-on .sd-step__done {
+	background: #16a34a;
+	color: #fff;
+}
+
+/* ---------- buttons, badges, fields ---------- */
+
+.seodozo .sd-btn {
+	min-height: 42px;
+	padding: 8px 18px;
+	border-width: 1.5px;
+	border-radius: 12px;
+}
+
+.seodozo .sd-btn.is-small {
+	min-height: 36px;
+	border-radius: 10px;
+}
+
+.seodozo .sd-input {
+	border-width: 1.5px;
+	border-color: #94a3c4;
+	border-radius: 12px;
+}
+
+.seodozo .sd-input:focus {
+	border-color: var(--sd-blue);
+}
+
+.seodozo .sd-note {
+	border-width: 1.5px;
+	border-radius: 14px;
+}
+
+.seodozo .sd-pronote {
+	border-width: 1.5px;
+	border-radius: 14px;
+}
+
+/* ---------- the guide bar ---------- */
+
+.seodozo .sd-guide {
+	padding: 10px 12px 10px 14px;
+	border: 1.5px solid var(--sd-navy);
+	border-radius: 16px;
+}
+
+.seodozo .sd-guide--here {
+	border-color: var(--sd-blue);
+	background: linear-gradient(90deg, #e6edff 0%, #f7f9ff 100%);
+}
+
+.seodozo .sd-guide--done {
+	border-color: var(--sd-green);
+	background: linear-gradient(90deg, #e2f6e9 0%, #f6fcf8 100%);
+}
+
+/* ---------- cards ---------- */
+
+.seodozo .sd-card {
+	padding: 22px 24px;
+	border: 1px solid var(--sd-soft);
+	border-radius: 18px;
+}
+
+.seodozo .sd-card--green {
+	border-color: var(--sd-green);
+}
+
+.seodozo .sd-card--orange {
+	border-color: var(--sd-orange);
+}
+
+.seodozo .sd-card--red {
+	border-color: var(--sd-red);
+}
+
+.seodozo .sd-card--row {
+	gap: 12px 16px;
+	padding: 14px 18px;
+}
+
+.seodozo .sd-row__icon {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: #e6ebf6;
+	color: var(--sd-navy);
+}
+
+.seodozo .sd-row__icon svg {
+	width: 22px;
+	height: 22px;
+}
+
+.seodozo .sd-row__icon--gold {
+	background: #fde7b0;
+	color: #8a5200;
+}
+
+.seodozo .sd-row__icon--blue {
+	background: var(--sd-blue-wash);
+	color: var(--sd-blue);
+}
+
+.seodozo .sd-card--row > p {
+	flex: 1 1 300px;
+	max-width: none;
+	font-size: 15.5px;
+}
+
+.seodozo .sd-trial {
+	border-color: var(--sd-cream-line);
+	background: linear-gradient(100deg, #fffdf6 0%, #fff1cc 100%);
+}
+
+/* A screen's heading carries the picture of its step. */
+.seodozo .sd-title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.seodozo .sd-title h2,
+.seodozo .sd-title h3 {
+	margin: 0;
+}
+
+.seodozo .sd-title .sd-row__icon {
+	background: var(--sd-navy);
+	color: #fff;
+}
+
+.seodozo .sd-title .sd-row__icon--gold {
+	background: var(--sd-amber);
+	color: var(--sd-navy);
+}
+
+.seodozo .sd-title .sd-row__icon--orange {
+	background: var(--sd-orange);
+}
+
+.seodozo .sd-title .sd-row__icon--green {
+	background: var(--sd-green);
+}
+
+.seodozo .sd-title .sd-row__icon--purple {
+	background: #6d28d9;
+}
+
+.seodozo .sd-title .sd-row__icon--teal {
+	background: #0f766e;
+}
+
+/* The opening card of a step. */
+.seodozo .sd-bar {
+	margin-bottom: 12px;
+	padding: 20px 24px;
+	border: 1px solid #b9cbf7;
+	border-radius: 18px;
+	background: linear-gradient(100deg, #e6edff 0%, #f8faff 100%);
+}
+
+.seodozo .sd-meter {
+	height: 14px;
+	border: 0;
+	background: #dde4f2;
+}
+
+.seodozo .sd-meter span {
+	border-radius: 999px;
+	background: linear-gradient(90deg, #1d4ed8 0%, #5b8cff 100%);
+}
+
+.seodozo .sd-meter.is-full span {
+	background: var(--sd-red);
+}
+
+.seodozo .sd-voice {
+	border-width: 1.5px;
+	border-radius: 16px;
+}
+
+.seodozo .sd-result {
+	border-width: 1.5px;
+	border-radius: 14px;
+}
+
+/* ---------- the Pro offer ---------- */
+
+.seodozo .sd-offer {
+	border-color: var(--sd-cream-line);
+	background: linear-gradient(180deg, #fff8e6 0, #fff 230px);
+}
+
+.seodozo .sd-offer .sd-offer__why {
+	padding: 16px 20px;
+	border: 0;
+	border-radius: 16px;
+	background: linear-gradient(120deg, var(--sd-navy) 0%, #15347f 100%);
+	color: #fff;
+}
+
+.seodozo .sd-offer .sd-offer__why b {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--sd-amber);
+	font-family: var(--sd-head);
+	font-size: 19px;
+	font-weight: 800;
+}
+
+.seodozo .sd-points {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.seodozo .sd-points li,
+.seodozo .sd-points li:nth-child(n) {
+	align-items: center;
+	padding: 14px 16px;
+	border: 1px solid var(--sd-soft);
+	border-radius: 14px;
+}
+
+.seodozo .sd-points .sd-icon {
+	box-sizing: content-box;
+	width: 20px;
+	height: 20px;
+	margin-top: 0;
+	padding: 10px;
+	border-radius: 12px;
+	background: var(--sd-blue);
+	color: #fff;
+}
+
+.seodozo .sd-points li:nth-child(2) .sd-icon {
+	background: var(--sd-green);
+}
+
+.seodozo .sd-points li:nth-child(3) .sd-icon {
+	background: #d9480f;
+}
+
+.seodozo .sd-points li:nth-child(4) .sd-icon {
+	background: #6d28d9;
+}
+
+.seodozo .sd-offer__trial {
+	border: 1px solid var(--sd-cream-line);
+	border-radius: 14px;
+	background: linear-gradient(100deg, #fffdf6 0%, #ffedbd 100%);
+	color: var(--sd-navy);
+	font-weight: 700;
+}
+
+/* ---------- welcome ---------- */
+
+.seodozo .sd-welcome {
+	position: relative;
+	overflow: hidden;
+	padding: 22px 26px 24px;
+	border: 1px solid var(--sd-cream-line);
+	background: linear-gradient(112deg, #fffefb 0%, #fff8e3 55%, #fde4a6 100%);
+}
+
+.seodozo .sd-welcome h2 {
+	font-size: 30px;
+	letter-spacing: -0.02em;
+}
+
+.seodozo .sd-welcome__name {
+	color: var(--sd-gold-ink);
+}
+
+.seodozo .sd-welcome__head .sd-btn {
+	flex: 0 0 auto;
+	border-radius: 999px;
+	background: #fff;
+	white-space: nowrap;
+}
+
+.seodozo .sd-welcome__cols {
+	display: flex;
+	align-items: flex-end;
+	gap: 26px;
+}
+
+.seodozo .sd-welcome__words {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.seodozo .sd-welcome__art {
+	flex: 0 0 250px;
+	width: 250px;
+	height: auto;
+	margin: -34px -8px -24px 0;
+}
+
+.seodozo .sd-welcome .sd-welcome__lead {
+	font-family: var(--sd-head);
+	font-size: 19px;
+	font-weight: 700;
+	color: var(--sd-navy);
+}
+
+.seodozo .sd-welcome__points {
+	margin: 12px 0;
+}
+
+.seodozo .sd-welcome__points li {
+	padding: 7px 14px;
+	border: 1px solid #e6d3a3;
+	background: #fff;
+	color: var(--sd-navy);
+}
+
+.seodozo .sd-welcome__points svg {
+	color: var(--sd-green);
+}
+
+.seodozo .sd-welcome__points li.is-2 svg {
+	color: var(--sd-orange);
+}
+
+.seodozo .sd-welcome__points li.is-3 svg {
+	color: var(--sd-blue);
+}
+
+.seodozo .sd-welcome .sd-welcome__later {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 760px;
+	padding: 10px 14px;
+	border: 1px solid #e6d3a3;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.88);
+}
+
+.seodozo .sd-welcome .sd-welcome__later p {
+	margin: 0;
+	font-size: 15px;
+}
+
+/* ---------- the headline panel and its rev counter ---------- */
+
+.seodozo .sd-hero {
+	grid-template-columns: 1fr 330px;
+	gap: 34px;
+	padding: 30px 34px;
+	border-radius: 22px;
+	background:
+		radial-gradient(55% 90% at 0% 100%, rgba(251, 191, 36, 0.2) 0%, rgba(251, 191, 36, 0) 72%),
+		radial-gradient(85% 130% at 86% 12%, #1d44a8 0%, rgba(29, 68, 168, 0) 62%),
+		linear-gradient(135deg, var(--sd-navy) 0%, var(--sd-deep) 100%);
+}
+
+.seodozo .sd-hero h2 {
+	margin-bottom: 12px;
+	font-size: 34px;
+	letter-spacing: -0.02em;
+	line-height: 1.14;
+}
+
+.seodozo .sd-hero p {
+	color: #e3eaff;
+}
+
+.seodozo .sd-hero .sd-gauge {
+	padding-left: 30px;
+	border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.seodozo .sd-gauge__face {
+	fill: rgba(4, 13, 40, 0.6);
+	stroke: rgba(255, 255, 255, 0.16);
+	stroke-width: 1.5;
+}
+
+.seodozo .sd-gauge__track {
+	stroke-width: 12;
+	stroke-linecap: round;
+}
+
+.seodozo .sd-gauge__hub {
+	fill: #fff;
+	stroke: var(--sd-amber);
+	stroke-width: 3;
+}
+
+.seodozo .sd-gauge__read strong {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	font-size: 52px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.seodozo .sd-gauge__read strong > span {
+	display: inline;
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+.seodozo .sd-gauge__laurel {
+	width: 30px;
+	height: 54px;
+	color: var(--sd-amber);
+}
+
+.seodozo .sd-gauge__laurel.is-right {
+	transform: scaleX(-1);
+}
+
+/* ---------- Housekeeping: every open box has its own colour and its own picture ---------- */
+
+.seodozo .sd-group {
+	margin-top: 24px;
+}
+
+.seodozo .sd-group__head {
+	padding-bottom: 10px;
+	border-bottom: 1.5px solid var(--sd-navy);
+}
+
+.seodozo .sd-group__head h4 {
+	font-weight: 800;
+	letter-spacing: -0.012em;
+}
+
+.seodozo .sd-checks {
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.seodozo .sd-check {
+	--hc: var(--sd-navy);
+	--hw: #eef1f8;
+	padding: 14px 18px 16px;
+	border: 1.5px solid var(--hc);
+	border-left-width: 7px;
+	border-radius: 16px;
+	background: linear-gradient(100deg, var(--hw) 0%, #fff 80%);
+}
+
+.seodozo .sd-check--red {
+	--hc: var(--sd-red);
+	--hw: #fde3e3;
+}
+
+.seodozo .sd-check--orange {
+	--hc: #d9480f;
+	--hw: #ffe9d6;
+}
+
+.seodozo .sd-check--blue {
+	--hc: var(--sd-blue);
+	--hw: #e3ebff;
+}
+
+.seodozo .sd-check--green {
+	--hc: var(--sd-green);
+	--hw: #fff;
+	border-color: #a9dcba;
+	border-left-color: var(--sd-green);
+	background: #fff;
+}
+
+.seodozo .sd-hue--1 {
+	--hc: #1d4ed8;
+	--hw: #e3ebff;
+}
+
+.seodozo .sd-hue--2 {
+	--hc: #d9480f;
+	--hw: #ffe9d6;
+}
+
+.seodozo .sd-hue--3 {
+	--hc: #0e7490;
+	--hw: #d8f1f8;
+}
+
+.seodozo .sd-hue--4 {
+	--hc: #7c3aed;
+	--hw: #ece2ff;
+}
+
+.seodozo .sd-hue--5 {
+	--hc: #a16207;
+	--hw: #fff0bd;
+}
+
+.seodozo .sd-check__head {
+	gap: 8px 12px;
+	margin-bottom: 8px;
+}
+
+.seodozo .sd-check__icon {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 11px;
+	background: var(--hc);
+	color: #fff;
+}
+
+.seodozo .sd-check__icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.seodozo .sd-check__head b {
+	font-size: 18px;
+	font-weight: 800;
+	letter-spacing: -0.005em;
+}
+
+/* The main button of a box takes the colour of its box. */
+.seodozo .sd-hue .sd-btn--blue {
+	--c: var(--hc);
+	--w: var(--hw);
+}
+
+.seodozo .sd-check.is-folded {
+	padding: 6px 10px 6px 12px;
+	border: 1px solid #a9dcba;
+	border-left: 7px solid var(--sd-green);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.seodozo .sd-check.is-folded > b {
+	font-weight: 700;
+}
+
+.seodozo .sd-check__tick {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--sd-green);
+	color: #fff;
+}
+
+.seodozo .sd-check__tick svg {
+	width: 14px;
+	height: 14px;
+	stroke-width: 3.2;
+}
+
+/* ---------- the scorecard ---------- */
+
+.seodozo .sd-score {
+	border-color: var(--sd-soft);
+	background: linear-gradient(180deg, #f1f5ff 0, #fff 190px);
+}
+
+/* The count is a rev counter, the same one as on Step 1. */
+.seodozo .sd-score__count,
+.seodozo .sd-score--mid .sd-score__count,
+.seodozo .sd-score--high .sd-score__count,
+.seodozo .sd-score--top .sd-score__count,
+.seodozo .sd-score--low .sd-score__count {
+	flex: 0 0 auto;
+	min-width: 0;
+	padding: 14px 18px 12px;
+	border: 0;
+	border-radius: 20px;
+	background:
+		radial-gradient(90% 130% at 86% 10%, #1d44a8 0%, rgba(29, 68, 168, 0) 62%),
+		linear-gradient(135deg, var(--sd-navy) 0%, var(--sd-deep) 100%);
+}
+
+.seodozo .sd-score__count .sd-gauge__dial {
+	width: 200px;
+}
+
+.seodozo .sd-score__count .sd-gauge__read {
+	margin-top: 4px;
+}
+
+.seodozo .sd-score__count .sd-gauge__read strong {
+	font-size: 38px;
+}
+
+.seodozo .sd-score__count .sd-gauge__read > span {
+	margin-top: 0;
+	font-size: 13.5px;
+}
+
+.seodozo .sd-score__count .sd-gauge__laurel {
+	width: 22px;
+	height: 40px;
+}
+
+.seodozo .sd-score__part h3 {
+	font-size: 16.5px;
+}
+
+.seodozo .sd-tile {
+	min-height: 50px;
+	padding: 8px 12px;
+	border-width: 1.5px;
+	border-radius: 14px;
+}
+
+.seodozo .sd-score__foot {
+	border-top-width: 1px;
+}
+
+/* ---------- lighter lines on everything inside the cards ---------- */
+
+.seodozo .sd-rows,
+.seodozo .sd-choice__opt,
+.seodozo .sd-stat,
+.seodozo .sd-item,
+.seodozo .sd-item__edit,
+.seodozo .sd-run__items,
+.seodozo .sd-check__pic,
+.seodozo .sd-check__err,
+.seodozo .sd-lines,
+.seodozo .sd-parts,
+.seodozo .sd-look,
+.seodozo .sd-day,
+.seodozo .sd-extra,
+.seodozo .sd-wait,
+.seodozo .sd-found,
+.seodozo .sd-score .sd-score__done {
+	border-width: 1.5px;
+	border-radius: 14px;
+}
+
+.seodozo .sd-item,
+.seodozo .sd-look,
+.seodozo .sd-parts {
+	border-radius: 18px;
+}
+
+.seodozo .sd-rows,
+.seodozo .sd-item,
+.seodozo .sd-look,
+.seodozo .sd-stat,
+.seodozo .sd-day,
+.seodozo .sd-run__items,
+.seodozo .sd-choice__opt {
+	border-color: var(--sd-soft);
+}
+
+.seodozo .sd-row,
+.seodozo .sd-run {
+	border-top-width: 1px;
+	border-top-color: var(--sd-soft);
+}
+
+.seodozo .sd-part {
+	border-bottom-width: 1px;
+	border-bottom-color: var(--sd-soft);
+}
+
+/* ---------- narrower screens ---------- */
+
+@media (max-width: 960px) {
+	.seodozo .sd-welcome__art {
+		display: none;
+	}
+
+	.seodozo .sd-hero {
+		grid-template-columns: 1fr;
+		padding: 24px 22px;
+	}
+
+	.seodozo .sd-hero .sd-gauge {
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.seodozo .sd-hero h2 {
+		font-size: 28px;
+	}
+}
+
+@media (max-width: 700px) {
+	.seodozo .sd-deck {
+		padding: 14px 12px;
+		border-radius: 18px;
+	}
+
+	.seodozo .sd-points {
+		grid-template-columns: 1fr;
+	}
+
+	.seodozo .sd-welcome h2 {
+		font-size: 25px;
+	}
+
+	.seodozo .sd-welcome .sd-welcome__later .sd-row__icon {
+		display: none;
+	}
+
+	.seodozo .sd-check {
+		padding: 12px 14px 14px;
+	}
+
+	/* The picture and the name share a line; the badge drops below. */
+	.seodozo .sd-check__head b {
+		flex: 1 1 60%;
+		min-width: 0;
+	}
+
+	.seodozo .sd-welcome__head {
+		align-items: flex-start;
+	}
+}
+
+.seodozo .sd-card.sd-wait {
+	border-radius: 18px;
+}
+
+/* 1.3.1: good news about the plan, said once and plainly. */
+.seodozo .sd-news {
+	border: 2px solid var(--sd-green);
+	background: linear-gradient(100deg, #e2f6e9 0%, #f8fdf9 100%);
+}
+
+.seodozo .sd-news > p {
+	font-size: 16.5px;
+}
+
+.seodozo .sd-news > p b {
+	font-family: var(--sd-head);
+	font-weight: 800;
+}
+
+/* ---------- 1.3.2: what is still to come, and which version this is ---------- */
+
+.seodozo .sd-bar .sd-more {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin-top: 14px;
+	padding: 11px 14px;
+	border: 1.5px solid var(--sd-green);
+	border-radius: 12px;
+	background: #fff;
+	color: var(--sd-ink);
+	font-size: 15.5px;
+	line-height: 1.45;
+}
+
+.seodozo .sd-more > svg {
+	flex: 0 0 20px;
+	width: 20px;
+	height: 20px;
+	margin-top: 1px;
+	color: var(--sd-green);
+}
+
+.seodozo .sd-more b {
+	font-family: var(--sd-head);
+	font-weight: 800;
+}
+
+.seodozo .sd-bar .sd-more--plan {
+	border-color: var(--sd-amber);
+}
+
+.seodozo .sd-more--plan > svg {
+	color: var(--sd-gold-ink);
+}
+
+.seodozo .sd-more a {
+	font-weight: 700;
+}
+
+.seodozo .sd-version {
+	margin: 18px 4px 0;
+	color: var(--sd-ink);
+	font-size: 13px;
+	font-weight: 600;
+	text-align: right;
+}
+
+/* ---------- 1.3.4: the next pages can be written from the checking screen ---------- */
+
+.seodozo .sd-bar div.sd-more {
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.seodozo div.sd-more > span {
+	flex: 1 1 280px;
+}
+
+.seodozo div.sd-more .sd-btn {
+	flex: 0 0 auto;
+}
+
+/* 1.3.7: a Pro step opened without a plan says which step it is and what it does */
+.seodozo .sd-stepinfo{border-left:6px solid var(--sd-navy,#0B1B3F)}
+.seodozo .sd-stepinfo--orange{border-left-color:#E8552B}
+.seodozo .sd-stepinfo--green{border-left-color:#1E9E63}
+.seodozo .sd-stepinfo--teal{border-left-color:#0E9F9A}
+.seodozo .sd-stepinfo__k{display:block;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#0B1B3F}
+.seodozo .sd-stepinfo p{max-width:760px}
+.seodozo .sd-stepinfo__open{font-weight:700;color:#0B1B3F}
+/* 1.3.7: a plain word on who wrote what is listed */
+.seodozo .sd-mine{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;padding:12px 16px;border:2px solid #2F5BE0;border-radius:12px;background:#EEF3FF;color:#0B1B3F;font-weight:700;max-width:820px}
+.seodozo .sd-mine svg{width:20px;height:20px;flex:0 0 auto;color:#2F5BE0;margin-top:1px}
